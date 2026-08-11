@@ -33,6 +33,9 @@ void ADC_Init(void){
 	ADC1->CR1 |= (1U << 8); // Enable SCAN mode
 	ADC1->CR2 |= (1U << 1); // Enable Continuous conversion mode
 
+	ADC1->SMPR2 &= ~(0x3FU << 0);       // Clear SMP0 and SMP1
+	ADC1->SMPR2 |= (0x24U << 0);		// 0b100 100 - 84 cycles
+
 }
 
 /*
