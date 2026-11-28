@@ -28,20 +28,20 @@ Data is routed directly from the ADC into system memory via a hardware pipeline 
 *   **Resolution:** Increased the ADC sample time via the `SMPR2` register from the default 3 cycles to 84 cycles, providing adequate time for the internal capacitor to properly charge/discharge for high-impedance loads.
 *   **Documentation:** See attached video log demonstrating the cross-reading bug before the `SMPR2` sampling rate fix.
 
-> <video src="https://github.com/user-attachments/assets/f15f4f10-4457-4ab5-8838-986bdb72d780" width="600" controls></video>
+> https://github.com/user-attachments/assets/f15f4f10-4457-4ab5-8838-986bdb72d780
 
 ### 2. DMA Single-Shot Oversights (`SCAN` & `CONT` Modes)
 *   **The Issue:** By default, the STM32 ADC evaluates only `SQ1`. To enable circular DMA routing of multiple channels, the ADC must explicitly have `SCAN` mode enabled in `CR1` to physically step through the sequence, and `CONT` (Continuous) mode enabled in `CR2` to automatically restart the sequence.
 *   **Resolution:** Configured `SCAN` and `CONT` bits to ensure continuous, autonomous DMA looping without CPU intervention.
 *   **Documentation:** See attached video logs demonstrating the hardware behavior across three states:
     *   *State 1:* Neither `SCAN` nor `CONT` set (Pipeline fails to advance).
-        > <video src="https://github.com/user-attachments/assets/b07d8fa8-eff2-43c6-bfdd-7c9299144e74" width="600" controls></video>
+        > https://github.com/user-attachments/assets/b07d8fa8-eff2-43c6-bfdd-7c9299144e74
         
     *   *State 2:* Only `SCAN` set (Pipeline reads sequence once and halts).
-         > <video src="https://github.com/user-attachments/assets/fa7b3e4b-7bc6-468b-8cbc-3b262e4301be" width="600" controls></video>
+         > https://github.com/user-attachments/assets/fa7b3e4b-7bc6-468b-8cbc-3b262e4301be
          
     *   *State 3:* Normal working operation with both bits enabled.
-         > <video src="https://github.com/user-attachments/assets/2e01c369-39c8-43c3-8015-c7a4c6bdaa89" width="600" controls></video>
+         > https://github.com/user-attachments/assets/2e01c369-39c8-43c3-8015-c7a4c6bdaa89
 
 ## Testing & Verification
 This driver is designed to be tested using the debugger rather than CPU-blocking print statements.
